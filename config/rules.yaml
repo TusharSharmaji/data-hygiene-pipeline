@@ -1,0 +1,63 @@
+rename:
+  e_mail: email
+  phone_number: phone
+defaults:
+  phone_country_code: "91"
+  fuzzy_threshold: 85
+columns:
+  customer_id:
+    type: string
+    required: true
+  full_name:
+    type: string
+    case: title
+  email:
+    type: string
+    validate: email
+    required: true
+  phone:
+    type: string
+    validate: phone
+  age:
+    type: int
+    min: 18
+    max: 100
+    missing: median
+    group_by: country
+    flag: true
+  country:
+    type: category
+    canonical: [India, United States, United Kingdom, Canada, Australia]
+    mapping:
+      usa: United States
+      us: United States
+      u.s.a.: United States
+      united states of america: United States
+      uk: United Kingdom
+      u.k.: United Kingdom
+      england: United Kingdom
+      ind: India
+      bharat: India
+  signup_date:
+    type: date
+    format: ["%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%b %d, %Y"]
+    min: "2015-01-01"
+    max: today
+  annual_spend:
+    type: float
+    min: 0
+    missing: median
+    flag: true
+  is_active:
+    type: bool
+dedupe:
+  keys: [email]
+  keep: most_complete
+  fuzzy:
+    columns: [full_name]
+    block_on: [phone]
+    threshold: 90
+outliers:
+  method: iqr
+  columns: [annual_spend]
+  action: flag

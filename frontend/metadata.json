@@ -1,0 +1,8 @@
+{
+  "name": "Data Hygiene Studio",
+  "description": "Profile, clean, validate, and audit tabular datasets with learned imputation and row-level lineage tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
