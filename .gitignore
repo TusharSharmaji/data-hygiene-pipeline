@@ -4,3 +4,7 @@ outputs/
 data/raw/*.csv
 *.pyc
 .venv/
+.DS_Store
+.streamlit/credentials.toml
+data-hygiene-pipeline.zip
+frontend/.aistudio/
